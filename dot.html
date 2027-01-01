@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하이퍼팜 도트 도안 스튜디오 — 확대·색 하이라이트·#HEX 복사</title>
+<meta name="description" content="아무 사진이나 하이퍼팜 도트 캔버스 규격(32/64/96, 2×2 2장·3장)으로 바꿔서 크게 확대해 보고, 색을 클릭하면 그 색만 하이라이트 + #HEX 코드 원클릭 복사. 업로드 이미지는 브라우저 밖으로 전송되지 않아요.">
+<meta name="theme-color" content="#0a101c">
+<meta property="og:title" content="하이퍼팜 도트 도안 스튜디오">
+<meta property="og:description" content="사진을 하이퍼팜 도트 캔버스 규격으로 변환, 확대·패널 전환·색 하이라이트·#HEX 복사·PNG 도안 저장.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="dot.css">
+</head>
+<body class="dot-body">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="하이퍼팜 초보 가이드로 돌아가기">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M12 11c0-3 2.5-5 6.5-5 0 3-2.5 5-6.5 5Z"/></svg>
+      </span>
+      <span class="brand-name">하이퍼팜 <em>도트 도안 스튜디오</em></span>
+    </a>
+    <nav class="nav" aria-label="사이트 메뉴">
+      <a href="index.html#start">초보 가이드</a>
+      <a href="index.html#cook">요리 85</a>
+      <a href="index.html#quests">메인 퀘스트</a>
+      <a href="dot.html" class="active" aria-current="page">도트 스튜디오</a>
+    </nav>
+  </div>
+</header>
+
+<main class="studio">
+
+  <!-- ========== 왼쪽: 대형 캔버스 뷰어 ========== -->
+  <section class="viewer-col" aria-label="도안 뷰어">
+    <div class="viewer-head">
+      <div class="panel-tabs" id="panelTabs" role="tablist" aria-label="패널 전환"></div>
+      <span class="art-meta" id="artMeta">불러오는 중…</span>
+    </div>
+    <p class="notice" role="note">
+      <b>안내</b> · 하이퍼팜 규정상 외부 이미지 복붙/자동 그리기는 금지예요. 이 도구는 직접 손으로 보고 찍기 편하게 해 주는 <b>참고 도안 뷰어</b>예요.
+    </p>
+    <div class="viewer" id="viewer" tabindex="0" aria-label="도트 도안 캔버스. 마우스 휠로 확대·축소, 스페이스바나 드래그로 이동, 우클릭 또는 더블클릭으로 그 칸 색 코드 복사.">
+      <canvas id="canvas"></canvas>
+      <div class="drop-veil" id="dropVeil" aria-hidden="true"><span>🖼 여기에 이미지를 놓으면 바로 도트로 변환돼요</span></div>
+      <div class="viewer-empty" id="viewerEmpty">기본 도안을 불러오는 중…</div>
+
+      <div class="toolbar" id="toolbar" role="toolbar" aria-label="보기 도구">
+        <button type="button" class="tbtn" id="zoomOut" title="축소 (−)" aria-label="축소">−</button>
+        <button type="button" class="tbtn zoom-val" id="zoomLabel" title="클릭하면 100%로">100%</button>
+        <button type="button" class="tbtn" id="zoomIn" title="확대 (+)" aria-label="확대">+</button>
+        <button type="button" class="tbtn" id="fitBtn" title="화면에 맞춤 (0)">맞춤</button>
+        <span class="tsep" aria-hidden="true"></span>
+        <button type="button" class="tbtn tog on" id="tgGrid" aria-pressed="true" title="1칸 격자">1칸 격자</button>
+        <button type="button" class="tbtn tog on" id="tgGuide" aria-pressed="true" title="8칸 노란 기준선">8칸 선</button>
+        <button type="button" class="tbtn tog on" id="tgCenter" aria-pressed="true" title="중앙 빨간선 (32칸)">중앙선</button>
+        <button type="button" class="tbtn tog" id="tgNumbers" aria-pressed="false" title="확대하면 칸 안에 색 번호 표시">색 번호</button>
+        <span class="tsep" aria-hidden="true"></span>
+        <button type="button" class="tbtn tog" id="tgMark" aria-pressed="false" title="찍은 칸에 완료 체크 남기기">✓ 완료 칸</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 오른쪽: 팔레트 · 도구 ========== -->
+  <aside class="side-col" aria-label="팔레트와 도구">
+    <div class="side-scroll">
+
+      <section class="block palette-block" aria-label="팔레트">
+        <div class="block-head">
+          <h2>팔레트 <span class="count" id="palCount">16색</span></h2>
+          <label class="chk" title="복사할 때 # 기호를 뺍니다"><input type="checkbox" id="noHashToggle"><span># 빼고 복사</span></label>
+        </div>
+        <div class="pal-actions">
+          <button type="button" class="btn tiny" id="copyAllBtn"><span class="ca-ico" aria-hidden="true">⧉</span> 팔레트 전체 코드 복사</button>
+          <button type="button" class="btn tiny ghost" id="clearHlBtn" hidden>하이라이트 끄기</button>
+        </div>
+        <div class="palette" id="palette" role="group" aria-label="색 목록 — 누르면 그 색만 하이라이트하고 코드를 복사합니다"></div>
+        <div class="pal-foot">
+          <span id="hlInfo">전체 색 보기 중 · 색을 누르면 그 색만 강조 + <code>#HEX</code> 복사</span>
+        </div>
+        <p class="hint">캔버스 위에서 <b>우클릭</b>하거나 <b>더블클릭</b>해도 그 칸의 <code>#HEX</code>가 복사돼요.</p>
+      </section>
+
+      <section class="block" aria-label="이미지 업로드와 크롭">
+        <div class="block-head">
+          <h2>이미지</h2>
+          <span class="val src-name" id="srcName">갈대밭 &amp; 뭉게구름</span>
+        </div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="이미지 파일 선택 또는 드래그해서 놓기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+          <div><b>사진을 여기로 드래그</b> · 눌러서 파일 선택 · <kbd>Ctrl</kbd>+<kbd>V</kbd> 붙여넣기</div>
+        </div>
+        <div class="seg" id="cropMode" role="group" aria-label="크롭 방식">
+          <button type="button" data-mode="cover" class="on">꽉 채우기 (cover)</button>
+          <button type="button" data-mode="contain">전체 넣기 (contain)</button>
+        </div>
+        <div class="sliders" id="cropSliders">
+          <label>좌우 <input type="range" id="cropX" min="0" max="100" value="50" step="1"><span id="cropXv">50</span></label>
+          <label>위아래 <input type="range" id="cropY" min="0" max="100" value="50" step="1"><span id="cropYv">50</span></label>
+        </div>
+        <p class="hint">업로드한 이미지는 서버로 전송되지 않고 이 브라우저 안에서만 변환돼요.</p>
+      </section>
+
+      <section class="block" aria-label="캔버스 규격">
+        <div class="block-head"><h2>하이퍼팜 캔버스 규격</h2></div>
+        <div class="presets" id="presets"></div>
+        <div class="custom-row" id="customRow" hidden>
+          <label>가로 <input type="number" id="customX" min="1" max="6" value="2" inputmode="numeric"> 패널</label>
+          <label>세로 <input type="number" id="customY" min="1" max="4" value="1" inputmode="numeric"> 패널</label>
+          <span class="custom-dims" id="customDims">128×64</span>
+        </div>
+      </section>
+
+      <section class="block" aria-label="색상 변환 옵션">
+        <div class="block-head">
+          <h2>색상 수 · 변환</h2>
+          <span class="val"><b id="colorCountVal">16</b>색</span>
+        </div>
+        <input type="range" id="colorCount" min="4" max="32" step="1" value="16" aria-label="색상 수">
+        <div class="tick-row" aria-hidden="true"><span>4색</span><span>16색</span><span>32색</span></div>
+        <label class="chk wide"><input type="checkbox" id="dither"><span>디더링 (사진을 부드럽게 점처럼 퍼뜨림)</span></label>
+        <p class="hint">K-means 자동 양자화 · 색이 적을수록 손으로 찍기 쉽고, 많을수록 원본에 가까워요.</p>
+      </section>
+
+      <section class="block" aria-label="완료 칸 표시">
+        <div class="block-head">
+          <h2>완료 칸 표시</h2>
+          <span class="val"><b id="markCount">0</b>칸</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="markToggle" aria-pressed="false">✏️ 완료 칸 체크 모드</button>
+          <button type="button" class="btn ghost" id="markReset">초기화</button>
+        </div>
+        <p class="hint">켜면 캔버스를 클릭·드래그해서 찍은 칸에 <b>✓</b>를 남길 수 있어요. 한 줄 통째로는 <b>Shift+클릭</b>. 브라우저에 자동 저장돼요. (끌 땐 스페이스+드래그로 이동)</p>
+      </section>
+
+      <section class="block" aria-label="도안 저장">
+        <div class="block-head"><h2>도안 저장</h2></div>
+        <button type="button" class="btn primary wide" id="exportBtn">⬇ PNG 도안 저장</button>
+        <p class="hint">지금 보고 있는 화면(전체 또는 선택한 패널)을 격자·좌표·팔레트 코드와 함께 PNG로 내려받아요.</p>
+      </section>
+
+      <p class="back-link"><a href="index.html">← 하이퍼팜 초보 가이드로 돌아가기</a></p>
+    </div>
+  </aside>
+</main>
+
+<div class="tooltip" id="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<script src="dot.js"></script>
+</body>
+</html>

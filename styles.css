@@ -87,6 +87,8 @@ section[id]{scroll-margin-top:calc(var(--topbar-h) + 18px);}
 }
 .nav a:hover{background:rgba(47,107,60,.1); color:var(--green-deep);}
 .nav a.active{background:rgba(47,107,60,.14); color:var(--green-deep);}
+.nav a.nav-dot{color:var(--green-deep); background:rgba(230,160,32,.14); font-weight:800;}
+.nav a.nav-dot:hover{background:rgba(230,160,32,.24); color:var(--green-deep);}
 
 /* ---------- shared ---------- */
 .eyebrow{
