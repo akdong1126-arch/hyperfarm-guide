@@ -787,12 +787,15 @@ function draw() {
     }
     if (state.showCenter) {
       const cgx = X + (ppw / 2) * c, cgy = Y + (pph / 2) * c;
+      ctx.save();
       ctx.beginPath();
       ctx.moveTo(Math.round(cgx) + 0.5, Y); ctx.lineTo(Math.round(cgx) + 0.5, Y + Hp);
       ctx.moveTo(X, Math.round(cgy) + 0.5); ctx.lineTo(X + Wp, Math.round(cgy) + 0.5);
-      ctx.strokeStyle = 'rgba(239,68,68,.95)';
-      ctx.lineWidth = c >= 10 ? 2.4 : 1.6;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(248,113,113,.42)';
+      ctx.lineWidth = c >= 10 ? 1.5 : 1.1;
       ctx.stroke();
+      ctx.restore();
     }
     ctx.restore();
     if (panels.length > 1 || (state.focus !== 'all' && state.focus === pi)) {
@@ -1167,12 +1170,15 @@ function exportPng() {
     g.lineWidth = 1.6;
     g.stroke();
     const cgx = Math.round(X + (pw2 / 2) * cell) + 0.5, cgy = Math.round(Y + (ph2 / 2) * cell) + 0.5;
+    g.save();
     g.beginPath();
     g.moveTo(cgx, Y); g.lineTo(cgx, Y + Hp);
     g.moveTo(X, cgy); g.lineTo(X + Wp, cgy);
-    g.strokeStyle = 'rgba(239,68,68,.95)';
-    g.lineWidth = 2;
+    g.setLineDash([4, 4]);
+    g.strokeStyle = 'rgba(248,113,113,.45)';
+    g.lineWidth = 1.4;
     g.stroke();
+    g.restore();
     g.restore();
     if (panels.length > 1 || focusPanel) {
       g.strokeStyle = 'rgba(125,211,252,.75)';
