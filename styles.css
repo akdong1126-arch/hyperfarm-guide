@@ -405,6 +405,7 @@ code{
   background:linear-gradient(90deg,#3f8b4e,#2f6b3c); transition:width .25s ease;
 }
 .qp-actions{display:flex; gap:8px; flex-wrap:wrap;}
+.qp-note{margin-top:10px;}
 .ghost-btn{
   appearance:none; border:1.5px solid var(--line-strong); background:#fff; color:var(--ink-2);
   font-size:13.5px; font-weight:700; padding:8px 13px; border-radius:10px; cursor:pointer;
@@ -645,12 +646,12 @@ code{
   .search-wrap svg{left:15px; width:19px; height:19px;}
   .tool-row{flex-direction:column; align-items:stretch; gap:10px;}
   .seg{width:100%;}
-  .seg button{flex:1 0 auto; justify-content:center;}
+  .seg button{flex:1 0 auto; justify-content:center; padding:10px 12px;}
   .select-wrap{justify-content:space-between;}
   .select-wrap select{flex:1;}
   .star-wrap{align-items:flex-start; flex-direction:column; gap:6px;}
   .star-wrap .seg{display:grid; grid-template-columns:repeat(5, 1fr);}
-  .star-wrap .seg button{padding:8px 2px; flex-direction:column; gap:1px; font-size:12.5px;}
+  .star-wrap .seg button{padding:10px 2px; flex-direction:column; gap:1px; font-size:12.5px;}
   .recipe-grid{grid-template-columns:1fr; gap:14px;}
   .rcard{padding:18px 16px 14px;}
 
@@ -662,7 +663,7 @@ code{
 
   .calc-input{padding:20px 18px;}
   .calc-input .star-seg{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); width:100%;}
-  .calc-input .star-seg button{flex-direction:column; gap:1px; padding:8px 2px; font-size:12.5px; justify-content:center;}
+  .calc-input .star-seg button{flex-direction:column; gap:1px; padding:10px 2px; font-size:12.5px; justify-content:center;}
   .preset{font-size:12.5px; padding:7px 9px;}
   .price-input input{height:56px; font-size:28px;}
   .calc-result{padding:22px 20px;}
