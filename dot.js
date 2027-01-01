@@ -762,7 +762,7 @@ function draw() {
     ctx.restore();
   }
 
-  // 패널별 8칸 노란선 · 중앙 빨간선 · 테두리
+  // 패널별 10칸 기준선 (하이퍼팜 인게임 동일: 10, 20, 30, 40, 50, 60) · 중앙 빨간선 · 테두리
   for (let pi = 0; pi < panels.length; pi++) {
     const [px0, py0, ppw, pph] = panels[pi];
     const X = ax + px0 * c, Y = ay + py0 * c, Wp = ppw * c, Hp = pph * c;
@@ -773,15 +773,15 @@ function draw() {
     ctx.clip();
     if (state.showGuide8) {
       ctx.beginPath();
-      for (let k = 8; k < ppw; k += 8) {
+      for (let k = 10; k < ppw; k += 10) {
         const lx = Math.round(X + k * c) + 0.5;
         ctx.moveTo(lx, Y); ctx.lineTo(lx, Y + Hp);
       }
-      for (let k = 8; k < pph; k += 8) {
+      for (let k = 10; k < pph; k += 10) {
         const ly = Math.round(Y + k * c) + 0.5;
         ctx.moveTo(X, ly); ctx.lineTo(X + Wp, ly);
       }
-      ctx.strokeStyle = 'rgba(250,204,21,.92)';
+      ctx.strokeStyle = 'rgba(56,189,248,.92)';
       ctx.lineWidth = c >= 12 ? 2 : 1.4;
       ctx.stroke();
     }
@@ -1153,7 +1153,7 @@ function exportPng() {
   for (let y = 0; y <= rh; y++) { const py = padT + y * cell + 0.5; g.moveTo(padL, py); g.lineTo(padL + gridW, py); }
   g.stroke();
 
-  // 8칸 노란선 · 중앙 빨간선 · 패널 테두리
+  // 10칸 파란선 (하이퍼팜 인게임 동일) · 중앙 빨간선 · 패널 테두리
   const drawGuides = (ox, oy, pw2, ph2) => {
     const X = padL + ox * cell, Y = padT + oy * cell, Wp = pw2 * cell, Hp = ph2 * cell;
     g.save();
@@ -1161,9 +1161,9 @@ function exportPng() {
     g.rect(X, Y, Wp, Hp);
     g.clip();
     g.beginPath();
-    for (let k = 8; k < pw2; k += 8) { const lx = Math.round(X + k * cell) + 0.5; g.moveTo(lx, Y); g.lineTo(lx, Y + Hp); }
-    for (let k = 8; k < ph2; k += 8) { const ly = Math.round(Y + k * cell) + 0.5; g.moveTo(X, ly); g.lineTo(X + Wp, ly); }
-    g.strokeStyle = 'rgba(250,204,21,.95)';
+    for (let k = 10; k < pw2; k += 10) { const lx = Math.round(X + k * cell) + 0.5; g.moveTo(lx, Y); g.lineTo(lx, Y + Hp); }
+    for (let k = 10; k < ph2; k += 10) { const ly = Math.round(Y + k * cell) + 0.5; g.moveTo(X, ly); g.lineTo(X + Wp, ly); }
+    g.strokeStyle = 'rgba(56,189,248,.95)';
     g.lineWidth = 1.6;
     g.stroke();
     const cgx = Math.round(X + (pw2 / 2) * cell) + 0.5, cgy = Math.round(Y + (ph2 / 2) * cell) + 0.5;
@@ -1183,14 +1183,14 @@ function exportPng() {
   if (focusPanel) drawGuides(0, 0, rw, rh);
   else panels.forEach(p => drawGuides(p[0] - rx, p[1] - ry, p[2], p[3]));
 
-  // 좌표 라벨 (1부터, 8칸마다)
+  // 좌표 라벨 (1부터, 10칸마다)
   g.fillStyle = '#9fb3cc';
   g.font = '700 11px ui-monospace, Menlo, monospace';
   g.textAlign = 'left';
   g.textBaseline = 'middle';
-  for (let x = 0; x < rw; x += 8) g.fillText(String(x + 1), padL + x * cell + 1, padT - 12);
+  for (let x = 0; x < rw; x += 10) g.fillText(String(x + 1), padL + x * cell + 1, padT - 12);
   g.textAlign = 'right';
-  for (let y = 0; y < rh; y += 8) g.fillText(String(y + 1), padL - 7, padT + y * cell + cell / 2);
+  for (let y = 0; y < rh; y += 10) g.fillText(String(y + 1), padL - 7, padT + y * cell + cell / 2);
 
   // 팔레트 범례
   g.textAlign = 'left';
