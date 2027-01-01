@@ -786,14 +786,20 @@ function draw() {
       ctx.stroke();
     }
     if (state.showCenter) {
-      const cgx = X + (ppw / 2) * c, cgy = Y + (pph / 2) * c;
+      // 10×10 네모난 칸 안 정중앙 (5, 15, 25, 35, 45, 55) 연한 십자가 구분선
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(Math.round(cgx) + 0.5, Y); ctx.lineTo(Math.round(cgx) + 0.5, Y + Hp);
-      ctx.moveTo(X, Math.round(cgy) + 0.5); ctx.lineTo(X + Wp, Math.round(cgy) + 0.5);
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = 'rgba(248,113,113,.42)';
-      ctx.lineWidth = c >= 10 ? 1.5 : 1.1;
+      for (let k = 5; k < ppw; k += 10) {
+        const lx = Math.round(X + k * c) + 0.5;
+        ctx.moveTo(lx, Y); ctx.lineTo(lx, Y + Hp);
+      }
+      for (let k = 5; k < pph; k += 10) {
+        const ly = Math.round(Y + k * c) + 0.5;
+        ctx.moveTo(X, ly); ctx.lineTo(X + Wp, ly);
+      }
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(148,163,184,.48)';
+      ctx.lineWidth = c >= 10 ? 1.1 : 0.9;
       ctx.stroke();
       ctx.restore();
     }
@@ -1169,14 +1175,13 @@ function exportPng() {
     g.strokeStyle = 'rgba(56,189,248,.95)';
     g.lineWidth = 1.6;
     g.stroke();
-    const cgx = Math.round(X + (pw2 / 2) * cell) + 0.5, cgy = Math.round(Y + (ph2 / 2) * cell) + 0.5;
     g.save();
     g.beginPath();
-    g.moveTo(cgx, Y); g.lineTo(cgx, Y + Hp);
-    g.moveTo(X, cgy); g.lineTo(X + Wp, cgy);
-    g.setLineDash([4, 4]);
-    g.strokeStyle = 'rgba(248,113,113,.45)';
-    g.lineWidth = 1.4;
+    for (let k = 5; k < pw2; k += 10) { const lx = Math.round(X + k * cell) + 0.5; g.moveTo(lx, Y); g.lineTo(lx, Y + Hp); }
+    for (let k = 5; k < ph2; k += 10) { const ly = Math.round(Y + k * cell) + 0.5; g.moveTo(X, ly); g.lineTo(X + Wp, ly); }
+    g.setLineDash([3, 3]);
+    g.strokeStyle = 'rgba(148,163,184,.5)';
+    g.lineWidth = 1.1;
     g.stroke();
     g.restore();
     g.restore();
